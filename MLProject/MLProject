@@ -1,0 +1,10 @@
+name: heart-disease-sml-ci
+
+conda_env: conda.yaml
+
+entry_points:
+  main:
+    parameters:
+      n_estimators: {type: int, default: 200}
+      max_depth: {type: int, default: 8}
+    command: "python modelling.py --n_estimators {n_estimators} --max_depth {max_depth}"
