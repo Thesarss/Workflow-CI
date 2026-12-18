@@ -66,12 +66,16 @@ jobs:
             git push
           fi
 
+      # --env-manager local wajib: default 'virtualenv' di MLflow 2.19 memakai
+      # Ubuntu 20.04 + Python 3.9 + get-pip.py yang sudah tidak didukung (gagal build).
+      # Dengan 'local', image memakai base python:3.12.7-slim + dependencies requirements.txt.
       - name: Build Docker Model
         if: github.event_name != 'pull_request'
         run: |
           mlflow models build-docker \
             --model-uri "runs:/${{ steps.get_run_id.outputs.run_id }}/model" \
-            --name "sml-heart-model"
+            --name "sml-heart-model" \
+            --env-manager local
 
       - name: Log in to Docker Hub
         if: github.event_name != 'pull_request'
